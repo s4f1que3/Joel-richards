@@ -21,8 +21,8 @@ export default function LoginPage() {
     try {
       await signIn(email, password);
       router.push("/admin");
-    } catch {
-      setError(error);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Sign in failed");
     } finally {
       setLoading(false);
     }

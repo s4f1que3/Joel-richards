@@ -15,12 +15,10 @@ export class NeonService {
 
         this.client = createClient({
             auth: {
-                url: process.env.NEON_BASE_AUTH_URL!,
-                ...(token && {
+                url: process.env.NEON_AUTH_BASE_URL!,
                 fetchOptions: {
-                    headers: authHeaders,
+                    headers: { ...authHeaders, Origin: "http://localhost:3001" },
                 },
-                }),
             },
             dataApi: {
                 url: process.env.NEON_DATA_API_URL!,

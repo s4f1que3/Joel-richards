@@ -10,16 +10,43 @@ export class authService {
     constructor(private readonly neon: NeonService){}
 
     async signIn (dto: authDTO) {
-        const {data, error} = await this.neon.db.auth.signInWithPassword({
-            email: dto.email,
-            password: dto.password
+        // Call the Neon Auth endpoint directly: the client adapter's signInWithPassword
+        // reads the session back from browser storage, which doesn't exist on the server.
+        const res = await fetch(`${process.env.NEON_AUTH_BASE_URL}/sign-in/email`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Origin: "http://localhost:3001",
+            },
+            body: JSON.stringify({ email: dto.email, password: dto.password }),
         })
 
-        if(error) {
-            throw new UnauthorizedException (error.message)
+        const body = await res.json().catch(() => ({}))
+
+        if (!res.ok) {
+            throw new UnauthorizedException(body?.message ?? "Sign-in failed")
         }
 
-        return data
+        // Exchange the session cookie for a JWT: get-session returns it in the set-auth-jwt header.
+        const cookie = res.headers
+            .getSetCookie()
+            .map((c) => c.split(";")[0])
+            .join("; ")
+
+        const sessionRes = await fetch(`${process.env.NEON_AUTH_BASE_URL}/get-session`, {
+            headers: {
+                Cookie: cookie,
+                Origin: "http://localhost:3001",
+            },
+        })
+        const jwt = sessionRes.headers.get("set-auth-jwt")
+        const session = await sessionRes.json().catch(() => null)
+
+        if (!jwt || !session?.user) {
+            throw new UnauthorizedException("Could not create a session token")
+        }
+
+        return { token: jwt, user: session.user }
     }
 
     async signOut () {

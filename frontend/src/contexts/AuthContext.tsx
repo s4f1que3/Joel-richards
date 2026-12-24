@@ -36,7 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signIn = async (email: string, password: string) => {
     const data = await authAPI.signIn(email, password);
-    const accessToken = data?.session?.access_token;
+    const accessToken = data?.token ?? data?.session?.access_token;
     const refreshToken = data?.session?.refresh_token;
     const userData = data?.user;
     if (!accessToken) throw new Error("Sign in failed");
