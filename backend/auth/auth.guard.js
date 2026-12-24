@@ -36,6 +36,6 @@ let AuthGuard = class AuthGuard {
 exports.AuthGuard = AuthGuard;
 exports.AuthGuard = AuthGuard = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [supabase_service_1.supabaseService])
+    __metadata("design:paramtypes", [supabase_service_1.NeonService])
 ], AuthGuard);
 //# sourceMappingURL=auth.guard.js.map

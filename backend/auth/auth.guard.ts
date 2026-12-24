@@ -1,10 +1,10 @@
 import { Injectable, CanActivate, ExecutionContext, UnauthorizedException } from "@nestjs/common";
 import { Observable } from "rxjs";
-import { supabaseService } from "supabase/supabase.service";
+import { NeonService } from "neon/neon.service";
 
 @Injectable()
 export class AuthGuard implements CanActivate{
-    constructor(private readonly supabase: supabaseService){}
+    constructor(private readonly supabase: NeonService){}
     async canActivate(
         context: ExecutionContext, 
 

@@ -1,8 +1,8 @@
 import { authDTO, newAuthDTO } from "./auth.dto";
-import { supabaseService } from "../supabase/supabase.service";
+import { NeonService } from "../supabase/supabase.service";
 export declare class authService {
     private readonly supabase;
-    constructor(supabase: supabaseService);
+    constructor(supabase: NeonService);
     signIn(dto: authDTO): Promise<{
         user: import("@supabase/auth-js").User;
         session: import("@supabase/auth-js").Session;

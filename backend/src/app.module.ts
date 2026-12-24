@@ -7,7 +7,7 @@ import { ArticleModule } from '../articles/article.module';
 import { bioModule } from '../bio/bio.module';
 import { ResumeModule } from 'resume/resume.module';
 import { contactModule } from 'contact/contact.module';
-import { SupabaseModule } from '../supabase/supabase.module';
+import { NeonModule } from 'neon/neon.module';
 
 
 // vercel cron jobs deployment for when you buy pro
@@ -19,7 +19,7 @@ import { SupabaseModule } from '../supabase/supabase.module';
     bioModule,
     ResumeModule,
     contactModule,
-    SupabaseModule
+    NeonModule
   ],
 
   controllers: [],

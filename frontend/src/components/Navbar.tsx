@@ -15,16 +15,19 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-border-color">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-border-color">
       <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
         <Link href="/" className="flex items-center">
           <Image src="/Joel logo.png" alt="Joel Richards" width={40} height={40} className="h-10 w-10" priority />
         </Link>
-        <div className="flex items-center gap-8">
-          <a href="/#articles" className="text-text-secondary hover:text-text-primary text-sm transition-colors">
+        <div className="flex items-center gap-6">
+          <a href="/#articles" className="text-text-secondary hover:text-primary text-sm font-medium transition-colors">
             Articles
           </a>
-          <a href="/#contact" className="text-text-secondary hover:text-text-primary text-sm transition-colors">
+          <a href="/#about" className="text-text-secondary hover:text-primary text-sm font-medium transition-colors">
+            About
+          </a>
+          <a href="/#contact" className="text-text-secondary hover:text-primary text-sm font-medium transition-colors">
             Contact
           </a>
           {user ? (
@@ -39,14 +42,7 @@ export default function Navbar() {
                 Sign out
               </button>
             </div>
-          ) : (
-            <Link
-              href="/login"
-              className="text-sm bg-primary text-white font-medium px-4 py-1.5 rounded-full hover:bg-primary-dark transition-colors"
-            >
-              Admin
-            </Link>
-          )}
+          ) : null}
         </div>
       </div>
     </nav>

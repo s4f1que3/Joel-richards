@@ -9,14 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#0066CC",
-        "primary-dark": "#004B99",
-        accent: "#30D158",
-        "accent-dark": "#25A244",
-        surface: "#F5F5F7",
-        "border-color": "#D2D2D7",
-        "text-primary": "#1D1D1F",
-        "text-secondary": "#6E6E73",
+        primary: "#059669",
+        "primary-dark": "#047857",
+        accent: "#38BDF8",
+        "accent-dark": "#0284C7",
+        "accent-soft": "#E0F2FE",
+        surface: "#F3FBF8",
+        "border-color": "#E2E8F0",
+        "text-primary": "#0F172A",
+        "text-secondary": "#475569",
         ink: "#0B0B0D",
         "ink-light": "#19191D",
         flame: "#FF751F",

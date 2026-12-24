@@ -97,6 +97,6 @@ let authService = class authService {
 exports.authService = authService;
 exports.authService = authService = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [supabase_service_1.supabaseService])
+    __metadata("design:paramtypes", [supabase_service_1.NeonService])
 ], authService);
 //# sourceMappingURL=auth.service.js.map

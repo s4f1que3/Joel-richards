@@ -1,14 +1,16 @@
+import { NeonService } from "neon/neon.service";
 import { authDTO, newAuthDTO } from "./auth.dto";
 import { Injectable, UnauthorizedException } from "@nestjs/common";
-import { supabaseService } from "supabase/supabase.service";
+import { isAuthError } from "@neon/neon-js/auth";
+
 
 
 @Injectable()
 export class authService {
-    constructor(private readonly supabase: supabaseService){}
+    constructor(private readonly neon: NeonService){}
 
     async signIn (dto: authDTO) {
-        const {data, error} = await this.supabase.db.auth.signInWithPassword({
+        const {data, error} = await this.neon.db.auth.signInWithPassword({
             email: dto.email,
             password: dto.password
         })
@@ -21,13 +23,13 @@ export class authService {
     }
 
     async signOut () {
-        await this.supabase.db.auth.signOut()
+        await this.neon.db.auth.signOut()
     }
 
     /// send and verify otp
 
     async sendOtp (email: string) {
-        const {error} = await this.supabase.db.auth.signInWithOtp({
+        const {error} = await this.neon.db.auth.signInWithOtp({
             email: email, 
             options: {
                 shouldCreateUser: false
@@ -40,7 +42,7 @@ export class authService {
     }
 
     async verifyOTP (email: string, token: string): Promise<boolean> {
-        const {error} = await this.supabase.db.auth.verifyOtp({
+        const {error} = await this.neon.db.auth.verifyOtp({
             email: email,
             token: token,
             type: 'email'
@@ -57,7 +59,7 @@ export class authService {
     //// this is being used to change password. must verify current to change
 
     async verfiyPassword (email: string, password: string): Promise<boolean> {
-        const {error} = await this.supabase.db.auth.signInWithPassword({
+        const {error} = await this.neon.db.auth.signInWithPassword({
             email: email,
             password: password
         })
@@ -75,7 +77,7 @@ export class authService {
         const verifiedOTP = await this.verifyOTP(email, token)
         if(!verifiedOTP) throw new Error('Invalid OTP')
 
-        const { data, error} = await this.supabase.db.auth.admin.updateUserById(id, {
+        const { data, error} = await this.neon.db.auth.admin.updateUserById(id, {
             email: dto.new_email
         })
 
@@ -88,7 +90,7 @@ export class authService {
     }
 
     async refreshSession (refreshToken: string) {
-        const { data, error } = await this.supabase.db.auth.refreshSession({ refresh_token: refreshToken })
+        const { data, error } = await this.neon.db.auth.refreshSession({ refresh_token: refreshToken })
         if (error || !data.session) throw new UnauthorizedException('Invalid refresh token')
         return data.session
     }
@@ -97,7 +99,7 @@ export class authService {
         const verifiedOTP = await this.verifyOTP(email, token)
         if(!verifiedOTP) throw new Error('Invalid OTP')
 
-        const { data, error} = await this.supabase.db.auth.updateUser({
+        const { data, error} = await this.neon.db.auth.updateUser({
             password: dto.new_password
         })
 

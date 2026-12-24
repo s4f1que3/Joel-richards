@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 
-interface Article {
+export interface Article {
   _id: string;
   Title: string;
   content?: string;
@@ -14,9 +15,12 @@ export default function ArticleCard({ article }: { article: Article }) {
       : article.content;
 
   return (
-    <div className="bg-white rounded-2xl overflow-hidden h-full flex flex-col">
+    <Link
+      href={`/articles/${article._id}`}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-all hover:-translate-y-0.5 hover:shadow-md"
+    >
       {article.thumbnailUrl && (
-        <div className="relative w-full aspect-[16/10] bg-surface">
+        <div className="relative aspect-[16/10] w-full bg-accent-soft">
           <Image
             src={article.thumbnailUrl}
             alt={article.Title}
@@ -26,14 +30,15 @@ export default function ArticleCard({ article }: { article: Article }) {
           />
         </div>
       )}
-      <div className="p-6 flex flex-col flex-1">
-        <h3 className="text-text-primary font-semibold text-base mb-2 leading-snug">
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="mb-2 text-base font-semibold leading-snug text-text-primary transition-colors group-hover:text-primary">
           {article.Title}
         </h3>
         {excerpt && (
-          <p className="text-text-secondary text-sm leading-relaxed flex-1 line-clamp-3">{excerpt}</p>
+          <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-text-secondary">{excerpt}</p>
         )}
+        <span className="mt-4 text-sm font-medium text-primary">Read article →</span>
       </div>
-    </div>
+    </Link>
   );
 }
